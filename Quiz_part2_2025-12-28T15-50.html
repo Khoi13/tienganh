@@ -1,0 +1,638 @@
+
+    <!DOCTYPE html>
+    <html lang="vi">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Quiz - Part 2</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          line-height: 1.6;
+          color: #333;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 20px;
+          background-color: #f9fafb;
+        }
+        .container {
+          background-color: white;
+          border-radius: 0.5rem;
+          box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+          padding: 2rem;
+        }
+        .header {
+          text-align: center;
+          margin-bottom: 2rem;
+          border-bottom: 2px solid rgb(229 231 235);
+          padding-bottom: 1rem;
+        }
+        .grid-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+        }
+        .instructions {
+          background-color: rgb(254 249 195);
+          border: 1px solid rgb(251 191 36);
+          border-radius: 0.5rem;
+          padding: 1rem;
+          margin-bottom: 1.5rem;
+        }
+        .submit-section {
+          margin-top: 2rem;
+          text-align: center;
+          padding: 1rem;
+          background-color: rgb(249 250 251);
+          border-radius: 0.5rem;
+          border: 1px solid rgb(229 231 235);
+        }
+        .submit-btn {
+          background-color: rgb(34 197 94);
+          color: white;
+          padding: 0.75rem 1.5rem;
+          border: none;
+          border-radius: 0.5rem;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          margin-right: 1rem;
+        }
+        .submit-btn:hover {
+          background-color: rgb(21 128 61);
+        }
+        .reset-btn {
+          background-color: rgb(156 163 175);
+          color: white;
+          padding: 0.75rem 1.5rem;
+          border: none;
+          border-radius: 0.5rem;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .reset-btn:hover {
+          background-color: rgb(107 114 128);
+        }
+        .results {
+          margin-top: 1rem;
+          padding: 1rem;
+          border-radius: 0.5rem;
+          font-weight: 600;
+          text-align: center;
+          display: none;
+        }
+        .results.show {
+          display: block;
+        }
+        .results.passed {
+          background-color: rgb(240 253 244);
+          color: rgb(21 128 61);
+          border: 1px solid rgb(187 247 208);
+        }
+        .results.failed {
+          background-color: rgb(254 242 242);
+          color: rgb(220 38 38);
+          border: 1px solid rgb(254 202 202);
+        }
+        .detailed-feedback {
+          margin-top: 2rem;
+          text-align: left;
+        }
+        .feedback-item {
+          margin-bottom: 1.5rem;
+          padding: 1rem;
+          border-radius: 0.5rem;
+          box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        }
+        .feedback-item.correct {
+          background-color: rgb(240 253 244);
+          border: 1px solid rgb(187 247 208);
+        }
+        .feedback-item.incorrect {
+          background-color: rgb(254 242 242);
+          border: 1px solid rgb(254 202 202);
+        }
+        .option-correct {
+          color: rgb(21 128 61);
+          font-weight: 600;
+        }
+        .option-incorrect {
+          color: rgb(220 38 38);
+          text-decoration: line-through;
+        }
+        .option-normal {
+          color: rgb(55 65 81);
+        }
+        .footer {
+          margin-top: 2rem;
+          padding-top: 1rem;
+          border-top: 1px solid rgb(229 231 235);
+          text-align: center;
+          font-size: 0.875rem;
+          color: rgb(107 114 128);
+        }
+        @media (max-width: 768px) {
+          .grid-layout {
+            grid-template-columns: 1fr;
+          }
+          body {
+            padding: 10px;
+          }
+          .container {
+            padding: 1rem;
+          }
+        }
+        @media print {
+          body {
+            background-color: white;
+          }
+          .container {
+            box-shadow: none;
+          }
+          .submit-section {
+            display: none;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1 style="font-size: 1.875rem; font-weight: 700; color: rgb(79 70 229); margin-bottom: 0.5rem;">
+            Text2TiengAnhTHPT - Interactive Quiz
+          </h1>
+          <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">
+            Part 2
+          </h2>
+        </div>
+
+        <div class="instructions">
+          <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; color: rgb(146 64 14);">📋 Instructions</h3>
+          <p style="font-size: 0.875rem; color: rgb(146 64 14); margin: 0;">
+            • Read all questions carefully before answering<br>
+            • Choose the best answer for each question by clicking the radio button<br>
+            • Click "Submit Quiz" to see your results<br>
+            • You can reset and try again anytime
+          </p>
+        </div>
+
+        <form id="quizForm">
+          <div class="grid-layout">
+            
+    <div style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: rgb(31 41 55);">
+        📄 Passage with Blanks
+      </h3>
+      <div style="border: 2px solid rgb(229 231 235); background-color: rgb(255 255 255); border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1); overflow: hidden;">
+        <div style="background-color: rgb(239 246 255); padding: 1rem; border-bottom: 1px solid rgb(191 219 254);">
+          <div style="display: flex; align-items: center;">
+            <div style="width: 0.75rem; height: 0.75rem; background-color: rgb(248 113 113); border-radius: 9999px; margin-right: 0.5rem;"></div>
+            <div style="width: 0.75rem; height: 0.75rem; background-color: rgb(251 191 36); border-radius: 9999px; margin-right: 0.5rem;"></div>
+            <div style="width: 0.75rem; height: 0.75rem; background-color: rgb(34 197 94); border-radius: 9999px; margin-right: 0.5rem;"></div>
+            <span style="margin-left: 0.5rem; font-size: 0.875rem; font-weight: 500; color: rgb(75 85 99);">Reading Text</span>
+          </div>
+        </div>
+        <div style="padding: 1.5rem; background-color: rgb(239 246 255);">
+          <p style="margin-bottom: 1rem; font-size: 0.875rem; color: rgb(31 41 55); line-height: 1.625;">Phong Nha – Ke Bang: The Kingdom of Caves Among Vietnam's Natural Wonders
+Beneath <span style="font-weight: 700; text-decoration: underline; background-color: rgb(254 249 195); padding: 0.25rem; border-radius: 0.25rem; color: rgb(17 24 39);">Quang Binh's</span> earth lies another world — a timeless realm where each step unveils ancient secrets. <span style="font-weight: 700; text-decoration: underline; background-color: rgb(254 249 195); padding: 0.25rem; border-radius: 0.25rem; color: rgb(17 24 39);">Phong Nha - Ke Bang is not just a national park; it is a living archive of Earth's history, with ancient karst mountains, underground rivers, and breathtaking caves.</span></p><p style="margin-bottom: 1rem; font-size: 0.875rem; color: rgb(31 41 55); line-height: 1.625;">Covering over 123,000 hectares, this park showcases over 400 million years of geological evolution. <span style="font-weight: 700; text-decoration: underline; background-color: rgb(254 249 195); padding: 0.25rem; border-radius: 0.25rem; color: rgb(17 24 39);">Its limestone formations and rich biodiversity</span> have earned <span style="font-weight: 700; text-decoration: underline; background-color: rgb(254 249 195); padding: 0.25rem; border-radius: 0.25rem; color: rgb(17 24 39);">it</span> UNESCO World Heritage recognition twice.</p><p style="margin-bottom: 1rem; font-size: 0.875rem; color: rgb(31 41 55); line-height: 1.625;">Known as the "Kingdom of Caves," Phong Nha - Ke Bang boasts over 300 caves, including <span style="font-weight: 700; text-decoration: underline; background-color: rgb(254 249 195); padding: 0.25rem; border-radius: 0.25rem; color: rgb(17 24 39);">Son Doong Cave — the world's largest cave</span>. Here, human presence feels <span style="font-weight: 700; text-decoration: underline; background-color: rgb(254 249 195); padding: 0.25rem; border-radius: 0.25rem; color: rgb(17 24 39);">infinitesimal</span> amidst the grandeur of Vietnam Natural Wonders.</p><p style="margin-bottom: 1rem; font-size: 0.875rem; color: rgb(31 41 55); line-height: 1.625;">Exploring Phong Nha – Ke Bang could mean boating along the Son River into Phong Nha Cave, kayaking through subterranean rivers, or hiking untouched trails through lush jungles.</p>
+        </div>
+        <div style="background-color: rgb(249 250 251); padding: 1rem; border-top: 1px solid rgb(229 231 235); font-size: 0.75rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; color: rgb(75 85 99);">
+            <div style="display: flex; align-items: center; gap: 0.25rem;">
+              <span style="font-weight: 700; text-decoration: underline; background-color: rgb(254 249 195); padding: 0.25rem; border-radius: 0.25rem; color: rgb(17 24 39);">highlighted</span>
+              <span>= Referenced in questions</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.25rem;">
+              <span style="font-weight: 700; color: rgb(37 99 235); background-color: rgb(239 246 255); padding: 0.25rem; border-radius: 0.25rem;">[I]</span>
+              <span>= Insertion points</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+            
+            <div>
+              <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: rgb(31 41 55);">
+                Questions:
+              </h3>
+              
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 7
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Detail</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">According to the passage, Phong Nha - Ke Bang is located in which province?</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_0" value="A" id="q0_A" style="margin-right: 0.5rem;">
+                <label for="q0_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. Ninh Binh</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_0" value="B" id="q0_B" style="margin-right: 0.5rem;">
+                <label for="q0_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. Ha Long</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_0" value="C" id="q0_C" style="margin-right: 0.5rem;">
+                <label for="q0_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. Da Nang</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_0" value="D" id="q0_D" style="margin-right: 0.5rem;">
+                <label for="q0_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. Quang Binh</label>
+              </div>
+            
+        </div>
+      </div>
+    
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 8
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Vocabulary Meaning</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">The word '__infinitesimal__' in paragraph 3 is closest in meaning to ______.</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_1" value="A" id="q1_A" style="margin-right: 0.5rem;">
+                <label for="q1_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. dominant</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_1" value="B" id="q1_B" style="margin-right: 0.5rem;">
+                <label for="q1_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. tiny</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_1" value="C" id="q1_C" style="margin-right: 0.5rem;">
+                <label for="q1_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. enormous</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_1" value="D" id="q1_D" style="margin-right: 0.5rem;">
+                <label for="q1_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. significant</label>
+              </div>
+            
+        </div>
+      </div>
+    
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 9
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Vocabulary Opposite</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">The word '__breathtaking__' in paragraph 1 is OPPOSITE in meaning to ______.</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_2" value="A" id="q2_A" style="margin-right: 0.5rem;">
+                <label for="q2_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. stunning</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_2" value="B" id="q2_B" style="margin-right: 0.5rem;">
+                <label for="q2_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. ordinary</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_2" value="C" id="q2_C" style="margin-right: 0.5rem;">
+                <label for="q2_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. spectacular</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_2" value="D" id="q2_D" style="margin-right: 0.5rem;">
+                <label for="q2_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. amazing</label>
+              </div>
+            
+        </div>
+      </div>
+    
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 10
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Reference</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">The word '__it__' in paragraph 2 refers to ______.</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_3" value="A" id="q3_A" style="margin-right: 0.5rem;">
+                <label for="q3_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. rich biodiversity</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_3" value="B" id="q3_B" style="margin-right: 0.5rem;">
+                <label for="q3_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. Phong Nha - Ke Bang park</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_3" value="C" id="q3_C" style="margin-right: 0.5rem;">
+                <label for="q3_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. UNESCO World Heritage recognition</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_3" value="D" id="q3_D" style="margin-right: 0.5rem;">
+                <label for="q3_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. geological evolution</label>
+              </div>
+            
+        </div>
+      </div>
+    
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 11
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Paraphrase</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">Which of the following best paraphrases the underlined sentence in paragraph 1?</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_4" value="A" id="q4_A" style="margin-right: 0.5rem;">
+                <label for="q4_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. Phong Nha - Ke Bang has many national parks, all serving as archives of Earth's history.</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_4" value="B" id="q4_B" style="margin-right: 0.5rem;">
+                <label for="q4_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. Phong Nha - Ke Bang is primarily a national park with some historical features.</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_4" value="C" id="q4_C" style="margin-right: 0.5rem;">
+                <label for="q4_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. The national park of Phong Nha - Ke Bang is known for its modern geological discoveries.</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_4" value="D" id="q4_D" style="margin-right: 0.5rem;">
+                <label for="q4_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. Phong Nha - Ke Bang is more than just a park; it's a significant record of Earth's past through its natural formations.</label>
+              </div>
+            
+        </div>
+      </div>
+    
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 12
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Detail (True/False)</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">Which of the following is TRUE about Phong Nha - Ke Bang, according to the passage?</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_5" value="A" id="q5_A" style="margin-right: 0.5rem;">
+                <label for="q5_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. Son Doong Cave is considered the world's largest cave.</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_5" value="B" id="q5_B" style="margin-right: 0.5rem;">
+                <label for="q5_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. The park covers an area exactly 123,000 hectares.</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_5" value="C" id="q5_C" style="margin-right: 0.5rem;">
+                <label for="q5_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. It has received UNESCO World Heritage recognition three times.</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_5" value="D" id="q5_D" style="margin-right: 0.5rem;">
+                <label for="q5_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. Its geological evolution spans less than 400 million years.</label>
+              </div>
+            
+        </div>
+      </div>
+    
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 13
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Location</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">Which paragraph describes the types of activities visitors can do in Phong Nha - Ke Bang?</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_6" value="A" id="q6_A" style="margin-right: 0.5rem;">
+                <label for="q6_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. Paragraph 3</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_6" value="B" id="q6_B" style="margin-right: 0.5rem;">
+                <label for="q6_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. Paragraph 1</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_6" value="C" id="q6_C" style="margin-right: 0.5rem;">
+                <label for="q6_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. Paragraph 4</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_6" value="D" id="q6_D" style="margin-right: 0.5rem;">
+                <label for="q6_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. Paragraph 2</label>
+              </div>
+            
+        </div>
+      </div>
+    
+      <div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid rgb(229 231 235); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background-color: rgb(255 255 255);">
+        <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+          Question 14
+          <span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">Detail</span>
+        </p>
+        <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">What specific natural features of Phong Nha - Ke Bang contributed to its UNESCO World Heritage recognition?</p>
+        <div style="margin-bottom: 1rem;">
+          
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_7" value="A" id="q7_A" style="margin-right: 0.5rem;">
+                <label for="q7_A" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">A. Its limestone formations and rich biodiversity</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_7" value="B" id="q7_B" style="margin-right: 0.5rem;">
+                <label for="q7_B" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">B. Its ancient rivers and lush jungles</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_7" value="C" id="q7_C" style="margin-right: 0.5rem;">
+                <label for="q7_C" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">C. Its over 300 caves, including Son Doong</label>
+              </div>
+            
+              <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                <input type="radio" name="question_7" value="D" id="q7_D" style="margin-right: 0.5rem;">
+                <label for="q7_D" style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); cursor: pointer;">D. Its geological evolution over 400 million years</label>
+              </div>
+            
+        </div>
+      </div>
+    
+            </div>
+          </div>
+
+          <div class="submit-section">
+            <button type="submit" class="submit-btn">📝 Submit Quiz</button>
+            <button type="button" class="reset-btn" onclick="resetQuiz()">🔄 Reset</button>
+            <div id="results" class="results"></div>
+            <div id="detailedFeedback" class="detailed-feedback" style="display: none;"></div>
+          </div>
+        </form>
+
+        <div class="footer">
+          <p>Generated on 28/12/2025 at 22:50:15</p>
+          <p>Created by Text2TiengAnhTHPT - English Test Generator</p>
+        </div>
+      </div>
+
+      <script>
+        // Correct answers and question data
+        const correctAnswers = {"question_0": "D", "question_1": "B", "question_2": "B", "question_3": "B", "question_4": "D", "question_5": "A", "question_6": "C", "question_7": "A"};
+        const questionsData = {"question_0": {"questionNumber":7,"questionText":"According to the passage, Phong Nha - Ke Bang is located in which province?","itemType":"Detail","options":["A. Ninh Binh","B. Ha Long","C. Da Nang","D. Quang Binh"],"correctAnswerLetter":"D","explanation":"The first paragraph explicitly states: 'Beneath Quang Binh's earth lies another world'.","explanationVI":"Đoạn đầu tiên nêu rõ: 'Dưới lòng đất Quảng Bình là một thế giới khác'."}, "question_1": {"questionNumber":8,"questionText":"The word '__infinitesimal__' in paragraph 3 is closest in meaning to ______.","itemType":"Vocabulary Meaning","options":["A. dominant","B. tiny","C. enormous","D. significant"],"correctAnswerLetter":"B","explanation":"In the context 'human presence feels infinitesimal amidst the grandeur', 'infinitesimal' means extremely small or minute.","explanationVI":"Trong ngữ cảnh 'sự hiện diện của con người cảm thấy nhỏ bé vô cùng giữa sự hùng vĩ', 'infinitesimal' có nghĩa là cực kỳ nhỏ bé hoặc li ti."}, "question_2": {"questionNumber":9,"questionText":"The word '__breathtaking__' in paragraph 1 is OPPOSITE in meaning to ______.","itemType":"Vocabulary Opposite","options":["A. stunning","B. ordinary","C. spectacular","D. amazing"],"correctAnswerLetter":"B","explanation":"'Breathtaking' means extremely impressive or awe-inspiring. Its opposite would be something common or uninspiring, like 'ordinary'.","explanationVI":"'Breathtaking' có nghĩa là cực kỳ ấn tượng hoặc ngoạn mục. Từ trái nghĩa của nó sẽ là một cái gì đó bình thường hoặc không gây ấn tượng, như 'ordinary'."}, "question_3": {"questionNumber":10,"questionText":"The word '__it__' in paragraph 2 refers to ______.","itemType":"Reference","options":["A. rich biodiversity","B. Phong Nha - Ke Bang park","C. UNESCO World Heritage recognition","D. geological evolution"],"correctAnswerLetter":"B","explanation":"The sentence 'Its limestone formations and rich biodiversity have earned it UNESCO World Heritage recognition twice' refers to Phong Nha - Ke Bang park receiving the recognition.","explanationVI":"Câu 'Các kiến tạo đá vôi và đa dạng sinh học phong phú đã mang lại cho nó sự công nhận Di sản Thế giới của UNESCO hai lần' đề cập đến việc Vườn quốc gia Phong Nha - Kẻ Bàng nhận được sự công nhận."}, "question_4": {"questionNumber":11,"questionText":"Which of the following best paraphrases the underlined sentence in paragraph 1?","itemType":"Paraphrase","options":["A. Phong Nha - Ke Bang has many national parks, all serving as archives of Earth's history.","B. Phong Nha - Ke Bang is primarily a national park with some historical features.","C. The national park of Phong Nha - Ke Bang is known for its modern geological discoveries.","D. Phong Nha - Ke Bang is more than just a park; it's a significant record of Earth's past through its natural formations."],"correctAnswerLetter":"D","explanation":"The sentence emphasizes that Phong Nha - Ke Bang is more than just a park, highlighting its role as a 'living archive of Earth's history' through its ancient natural features.","explanationVI":"Câu này nhấn mạnh rằng Phong Nha - Kẻ Bàng không chỉ là một công viên mà còn là một 'kho lưu trữ sống của lịch sử Trái đất' thông qua các đặc điểm tự nhiên cổ xưa của nó."}, "question_5": {"questionNumber":12,"questionText":"Which of the following is TRUE about Phong Nha - Ke Bang, according to the passage?","itemType":"Detail (True/False)","options":["A. Son Doong Cave is considered the world's largest cave.","B. The park covers an area exactly 123,000 hectares.","C. It has received UNESCO World Heritage recognition three times.","D. Its geological evolution spans less than 400 million years."],"correctAnswerLetter":"A","explanation":"Paragraph 3 states that Son Doong Cave is 'the world's largest cave'. Options A, B, and D are incorrect based on the text (twice, over 123,000 hectares, over 400 million years).","explanationVI":"Đoạn 3 nêu rằng Sơn Đoòng là 'hang động lớn nhất thế giới'. Các lựa chọn A, B và D không đúng dựa trên văn bản (hai lần, hơn 123.000 hecta, hơn 400 triệu năm)."}, "question_6": {"questionNumber":13,"questionText":"Which paragraph describes the types of activities visitors can do in Phong Nha - Ke Bang?","itemType":"Location","options":["A. Paragraph 3","B. Paragraph 1","C. Paragraph 4","D. Paragraph 2"],"correctAnswerLetter":"C","explanation":"The last paragraph, Paragraph 4, lists activities like 'boating along the Son River', 'kayaking through subterranean rivers', or 'hiking untouched trails'.","explanationVI":"Đoạn cuối cùng, Đoạn 4, liệt kê các hoạt động như 'chèo thuyền dọc sông Son', 'chèo thuyền kayak qua các sông ngầm', hoặc 'đi bộ trên những con đường mòn chưa được khám phá'."}, "question_7": {"questionNumber":14,"questionText":"What specific natural features of Phong Nha - Ke Bang contributed to its UNESCO World Heritage recognition?","itemType":"Detail","options":["A. Its limestone formations and rich biodiversity","B. Its ancient rivers and lush jungles","C. Its over 300 caves, including Son Doong","D. Its geological evolution over 400 million years"],"correctAnswerLetter":"A","explanation":"Paragraph 2 explicitly states: 'Its limestone formations and rich biodiversity have earned it UNESCO World Heritage recognition twice'.","explanationVI":"Đoạn 2 nêu rõ: 'Các kiến tạo đá vôi và đa dạng sinh học phong phú đã mang lại cho nó sự công nhận Di sản Thế giới của UNESCO hai lần'."}};
+        
+        // Handle form submission
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const formData = new FormData(this);
+          let score = 0;
+          let totalQuestions = Object.keys(correctAnswers).length;
+          let userAnswers = {};
+          
+          // Get user answers
+          for (let [key, value] of formData.entries()) {
+            userAnswers[key] = value;
+          }
+          
+          // Check answers
+          for (let questionKey in correctAnswers) {
+            if (userAnswers[questionKey] === correctAnswers[questionKey]) {
+              score++;
+            }
+          }
+          
+          // Calculate percentage
+          const percentage = Math.round((score / totalQuestions) * 100);
+          
+          // Show results summary
+          const resultsDiv = document.getElementById('results');
+          resultsDiv.innerHTML = `
+            <h3>Quiz Results</h3>
+            <p>You scored ${score} out of ${totalQuestions} (${percentage}%)</p>
+            <p>Answered questions: ${Object.keys(userAnswers).length}/${totalQuestions}</p>
+          `;
+          
+          // Style based on performance
+          resultsDiv.className = 'results show ' + (percentage >= 70 ? 'passed' : 'failed');
+          
+          // Generate detailed feedback
+          generateDetailedFeedback(userAnswers);
+          
+          // Scroll to results
+          resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Generate detailed feedback function
+        function generateDetailedFeedback(userAnswers) {
+          const feedbackDiv = document.getElementById('detailedFeedback');
+          let feedbackHTML = '<h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: rgb(31 41 55);">Detailed Feedback:</h3>';
+          
+          for (let questionKey in questionsData) {
+            const questionData = questionsData[questionKey];
+            const userAnswer = userAnswers[questionKey];
+            const correctAnswer = correctAnswers[questionKey];
+            const isCorrect = userAnswer === correctAnswer;
+            
+            feedbackHTML += `
+              <div class="feedback-item ${isCorrect ? 'correct' : 'incorrect'}">
+                <p style="font-size: 0.875rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.5rem;">
+                  Question ${questionData.questionNumber} 
+                  ${questionData.itemType ? `<span style="margin-left: 0.5rem; padding: 0.125rem 0.5rem; background-color: rgb(219 234 254); color: rgb(29 78 216); font-size: 0.75rem; border-radius: 9999px;">${questionData.itemType}</span>` : ''}
+                  ${isCorrect ? '<span style="margin-left: 0.5rem; color: rgb(22 163 74);">✔️ Correct</span>' : '<span style="margin-left: 0.5rem; color: rgb(220 38 38);">❌ Incorrect</span>'}
+                </p>
+            `;
+            
+            // Handle Part 3 scenarios
+            if (questionKey.startsWith('scenario_')) {
+              feedbackHTML += `
+                <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">${questionData.instructions}</p>
+                <div style="margin-bottom: 1rem; border: 1px solid rgb(229 231 235); background-color: rgb(249 250 251); padding: 0.75rem; border-radius: 0.25rem;">
+                  <p style="font-size: 0.75rem; font-weight: 600; color: rgb(107 114 128); margin-bottom: 0.25rem;">Original Items:</p>
+                  ${questionData.jumbledItems.map(item => `<p style="font-size: 0.875rem; color: rgb(55 65 81);">${item}</p>`).join('')}
+                </div>
+                <p style="font-size: 0.875rem; font-weight: 500; color: rgb(55 65 81); margin-bottom: 0.5rem;">Your Choice:</p>
+                <div style="margin-bottom: 0.5rem;">
+                  ${Object.entries(questionData.mcqOptions).map(([letter, sequence]) => {
+                    let optionClass = 'option-normal';
+                    let prefix = '';
+                    if (letter === correctAnswer) {
+                      optionClass = 'option-correct';
+                      prefix = '✔ ';
+                    } else if (letter === userAnswer && userAnswer !== correctAnswer) {
+                      optionClass = 'option-incorrect';
+                      prefix = '❯ ';
+                    }
+                    return `<p class="${optionClass}" style="margin-bottom: 0.25rem;">${prefix}${letter}. ${sequence}</p>`;
+                  }).join('')}
+                </div>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem;">Correct Sequence: <span style="font-weight: 600; color: rgb(21 128 61);">${questionData.correctSequence}</span></p>
+              `;
+            } else {
+              // Handle regular MCQ questions
+              feedbackHTML += `
+                <p style="font-size: 1rem; color: rgb(31 41 55); margin-bottom: 0.75rem;">${questionData.questionText}</p>
+                <div style="margin-bottom: 0.75rem;">
+                  ${questionData.options.map((option, optionIndex) => {
+                    const optionLetter = String.fromCharCode(65 + optionIndex);
+                    const displayOption = option.match(/^[A-D][.)]s*/) ? option : `${optionLetter}. ${option}`;
+                    let optionClass = 'option-normal';
+                    let prefix = '';
+                    if (optionLetter === correctAnswer) {
+                      optionClass = 'option-correct';
+                      prefix = '✔ ';
+                    } else if (optionLetter === userAnswer && userAnswer !== correctAnswer) {
+                      optionClass = 'option-incorrect';
+                      prefix = '❯ ';
+                    }
+                    return `<p class="${optionClass}" style="margin-bottom: 0.25rem;">${prefix}${displayOption}</p>`;
+                  }).join('')}
+                </div>
+              `;
+            }
+            
+            // Add explanations if available
+            if (questionData.explanation) {
+              feedbackHTML += `<div style="margin-top: 0.5rem; padding: 0.5rem; background-color: rgb(243 244 246); border: 1px solid rgb(229 231 235); border-radius: 0.25rem; font-size: 0.875rem; color: rgb(55 65 81);"><strong>Explanation:</strong> ${questionData.explanation}</div>`;
+            }
+            if (questionData.explanationVI) {
+              feedbackHTML += `<div style="margin-top: 0.5rem; padding: 0.5rem; background-color: rgb(243 244 246); border: 1px solid rgb(229 231 235); border-radius: 0.25rem; font-size: 0.875rem; color: rgb(55 65 81);"><strong>Giải thích:</strong> ${questionData.explanationVI}</div>`;
+            }
+            
+            feedbackHTML += '</div>';
+          }
+          
+          feedbackDiv.innerHTML = feedbackHTML;
+          feedbackDiv.style.display = 'block';
+        }
+        
+        // Reset function
+        function resetQuiz() {
+          document.getElementById('quizForm').reset();
+          const resultsDiv = document.getElementById('results');
+          resultsDiv.className = 'results';
+          resultsDiv.innerHTML = '';
+          const feedbackDiv = document.getElementById('detailedFeedback');
+          feedbackDiv.style.display = 'none';
+          feedbackDiv.innerHTML = '';
+        }
+        
+        // Prevent accidental page refresh
+        window.addEventListener('beforeunload', function(e) {
+          const formData = new FormData(document.getElementById('quizForm'));
+          if (formData.entries().next().value) {
+            e.preventDefault();
+            e.returnValue = '';
+          }
+        });
+      </script>
+    </body>
+    </html>
+  
